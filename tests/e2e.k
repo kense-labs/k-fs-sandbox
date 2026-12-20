@@ -19,5 +19,10 @@ fn main() {
     // 03: "." resolves cleanly to sandbox root itself
     var r2: u8[>..] = [];
     assert(fs_sandbox::open_beneath(sb, ".", r2) == 0 && r2[..] == "/srv/jail");
+
+    // 04: relative sandbox root rejected & ok diagnostic
+    var bad_sb = fs_sandbox::Sandbox { .. };
+    assert(fs_sandbox::make_sandbox("rel/root", bad_sb) == 1);
+    assert(fs_sandbox::sandbox_diagnostic(0) == "ok");
     print("E2E OK");
 }

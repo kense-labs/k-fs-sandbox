@@ -1,6 +1,6 @@
 package {
     name = "fs_sandbox"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0120 K 限定根目录访问 (基础库 / 文件与路径)"
