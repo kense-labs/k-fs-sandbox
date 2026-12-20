@@ -1,6 +1,6 @@
 namespace fs_sandbox;
 import std;
-import .internal.core;
+import .internal.fs_sandbox_core;
 
 struct Sandbox {
     root_len: i64     = 0,
@@ -15,7 +15,7 @@ fn sandbox_diagnostic(rc: i64) -> const u8[:] {
 
 fn make_sandbox(root_path: const u8[:], sb: Sandbox&) -> i64 {
     sb = Sandbox { .. };
-    if root_path.len == 0 || root_path.len > 128 || root_path[0] != 47 || core::has_forbidden_chars(root_path) {
+    if root_path.len == 0 || root_path.len > 128 || root_path[0] != 47 || fs_sandbox_core::has_forbidden_chars(root_path) {
         return 1;
     }
     var n = root_path.len;
@@ -26,7 +26,7 @@ fn make_sandbox(root_path: const u8[:], sb: Sandbox&) -> i64 {
 }
 
 fn open_beneath(sb: Sandbox&, rel_path: const u8[:], resolved: u8[>..]&) -> i64 {
-    if sb.root_len == 0 || rel_path.len == 0 || rel_path[0] == 47 || core::has_forbidden_chars(rel_path) {
+    if sb.root_len == 0 || rel_path.len == 0 || rel_path[0] == 47 || fs_sandbox_core::has_forbidden_chars(rel_path) {
         return 1;
     }
     var seg_off: i64[32] = [0; 32];
