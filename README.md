@@ -1,6 +1,6 @@
 # k-fs-sandbox
 
-K0120 · 限定根目录访问 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0120 · 限定根目录访问 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 限定根目录沙箱路径解析器(RESOLVE_BENEATH 语义)，词法栈归约相对路径，拒绝绝对路径、反斜杠、空字节与逃逸根目录的 .. 遍历。
 
@@ -11,7 +11,7 @@ K0120 · 限定根目录访问 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import fs_sandbox;`：
 
 ```sh
-k add kense-labs/k-fs-sandbox --version "^0.1.0"
+k add kense-labs/k-fs-sandbox --version "^0.1.1"
 k lock
 k audit
 ```
