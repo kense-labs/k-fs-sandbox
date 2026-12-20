@@ -3,6 +3,6 @@
   "domain": "枚举合法嵌套/回退路径、根目录逃逸 ../、绝对路径与反斜杠路径，核对防逃逸守卫与规范化输出前缀。",
   "mutant": [
     "if depth == 0 { return 2; }",
-    "if depth < 0 { return 2; }"
+    "if depth == 0 { continue; }"
   ]
 }
