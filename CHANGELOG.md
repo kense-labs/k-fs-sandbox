@@ -2,6 +2,14 @@
 
 All notable changes to `k-fs-sandbox` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `can_open_beneath`, `is_within`, and `strip_root`.
+
+### Changed
+- Inlined hot-path functions and eliminated `_k_sub` wrapper overhead in `open_beneath`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

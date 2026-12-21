@@ -40,4 +40,8 @@ fn main() {
         law(k, want, rc == 0, ok);
         k += 1;
     }
+    var stripped: u8[>..] = [];
+    let rc_s = fs_sandbox::strip_root(sb, "/jail/a/b", stripped);
+    let ok_ex = rc_s == 0 && stripped[..] == "a/b" && fs_sandbox::is_within(sb, "/jail/a") && !fs_sandbox::is_within(sb, "/jail2/a") && fs_sandbox::can_open_beneath(sb, "a/b");
+    law(k, true, rc_s == 0, ok_ex);
 }
