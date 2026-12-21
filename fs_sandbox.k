@@ -46,17 +46,17 @@ fn open_beneath(sb: Sandbox&, rel_path: const u8[:], resolved: u8[>..]&) -> i64 
             depth -= 1;
         } else {
             if depth >= 32 { return 1; }
-            seg_off[depth] = start;
+            seg_off[(depth) & 31] = start;
             seg_len[depth] = seg.len;
             depth += 1;
         }
     }
-    resolved.append(sb.root[0..sb.root_len]);
+    resolved.append(fs_sandbox_core::_k_sub(sb.root[..], 0, sb.root_len));
     for d in depth {
         if !(sb.root_len == 1 && sb.root[0] == 47 && d == 0) {
             resolved.push(47);
         }
-        resolved.append(rel_path[seg_off[d]..seg_off[d] + seg_len[d]]);
+        resolved.append(fs_sandbox_core::_k_sub(rel_path, seg_off[(d) & 31], seg_off[(d) & 31] + seg_len[(d) & 31]));
     }
     return 0;
 }
