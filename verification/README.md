@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `6e1865358f9fb766ce1f825ec38557d7a3964210`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4b72b300035ee6cc0ba68c1f2f844947b033e49c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为限定根目录沙箱路径解析器(RESOLVE_BENEATH 语义)，词法栈归约相对路径，拒绝绝对路径、反斜杠、空字节与逃逸根目录的 .. 遍历。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 9 个，为假的有 8 个。
 - 输入边界为枚举合法嵌套/回退路径、根目录逃逸 ../、绝对路径与反斜杠路径，核对防逃逸守卫与规范化输出前缀。
-- 契约文件 SHA-256 为 `6f3eee81aab1d916efd67af104d60b73921704af051b1a9b763546b510a69d7f`。
+- 契约文件 SHA-256 为 `f739118fc5c4e7dafb01506aee7bfa22276edb02ec2e88f6019899405c7506a3`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
